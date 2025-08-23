@@ -17,6 +17,7 @@
       <ul class="navbar-nav me-auto">
         <li class="nav-item"><a class="nav-link" href="{% url 'services' %}">Services</a></li>
         <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'admin:index' %}">admin</a></li>
         {% if user.is_authenticated %}
           <li class="nav-item"><a class="nav-link" href="{% url 'my_appointments' %}">My Appointments</a></li>
           {% if user.is_staff %}
