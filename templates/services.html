@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">Our Services</h3>
+
+<div class="mb-3 d-flex gap-2 flex-wrap">
+  {% with a=active_category %}
+    <a class="btn btn-sm {% if a == 'all' %}btn-dark{% else %}btn-outline-dark{% endif %}" href="{% url 'services' %}">
+      All ({{ counts.all }})
+    </a>
+    <a class="btn btn-sm {% if a == 'men' %}btn-dark{% else %}btn-outline-dark{% endif %}" href="{% url 'services' %}?category=men">
+      Men ({{ counts.men }})
+    </a>
+    <a class="btn btn-sm {% if a == 'women' %}btn-dark{% else %}btn-outline-dark{% endif %}" href="{% url 'services' %}?category=women">
+      Women ({{ counts.women }})
+    </a>
+    <a class="btn btn-sm {% if a == 'unisex' %}btn-dark{% else %}btn-outline-dark{% endif %}" href="{% url 'services' %}?category=unisex">
+      Unisex ({{ counts.unisex }})
+    </a>
+  {% endwith %}
+</div>
+
+<div class="row">
+  {% for s in services %}
+  <div class="col-md-4">
+    <div class="card mb-3 shadow-sm">
+      {% if s.image %}
+        <img src="{{ s.image.url }}" class="card-img-top" alt="{{ s.name }}" style="height:180px; object-fit:cover;">
+      {% endif %}
+      <div class="card-body">
+        <h5 class="card-title">{{ s.name }}</h5>
+        <p class="card-text text-muted" style="min-height:48px;">{{ s.description|truncatechars:120 }}</p>
+        <div class="d-flex justify-content-between align-items-center">
+          <span class="fw-bold">₹{{ s.price }}</span>
+          <span class="badge text-bg-secondary">{{ s.get_category_display }}</span>
+        </div>
+        <a href="{% url 'book_appointment' s.id %}" class="btn btn-primary w-100 mt-2">Book Now</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+    <p>No services yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

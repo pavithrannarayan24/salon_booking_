@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% block content %}
+{% load static %}
+{% comment %} <!-- Fullscreen Hero with Background Image -->
+<div class="hero-section text-white d-flex align-items-center justify-content-center"
+     style="background: url('{% static 'salon/images/background.jpg' %}') no-repeat center center/cover; height: 100vh;">
+  <div class="text-center bg-dark bg-opacity-50 p-4 rounded">
+    <h1 class="display-4 fw-bold">Welcome to Our Salon</h1>
+    <p class="lead">Book your appointment online with services for Men, Women & Unisex.<br>
+      Experience premium care and comfort at affordable prices.
+    </p>
+    <a href="{% url 'services' %}" class="btn btn-light btn-lg mt-3">Browse Services</a>
+  </div>
+</div>
+
+
+
+<!-- Services Highlights -->
+<div class="row text-center mb-5">
+  <h2 class="mb-4 fw-bold">Our Popular Services</h2>
+  
+  <div class="col-md-4 mb-4">
+    <div class="card h-100 shadow-sm border-0">
+      <img src="{% static 'salon/images/salon1.jpg' %}" class="card-img-top" alt="Haircut">
+      <div class="card-body">
+        <h5 class="card-title">Haircut & Styling</h5>
+        <p class="card-text text-muted">Trendy and classic styles for all genders.</p>
+        <a href="{% url 'services' %}" class="btn btn-primary btn-lg">Browse Services</a>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4 mb-4">
+    <div class="card h-100 shadow-sm border-0">
+      <img src="{% static 'salon/images/download1.jpg' %}" class="card-img-top" alt="Facial">
+      <div class="card-body">
+        <h5 class="card-title">Facials & Skin Care</h5>
+        <p class="card-text text-muted">Glow with our refreshing facial treatments.</p>
+         <a href="{% url 'services' %}" class="btn btn-primary btn-lg">Browse Services</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4 mb-4">
+    <div class="card h-100 shadow-sm border-0">
+      <img src="{% static 'salon/images/download2.jpg' %}" class="card-img-top" alt="Spa">
+      <div class="card-body">
+        <h5 class="card-title">Spa & Relaxation</h5>
+        <p class="card-text text-muted">Relax, refresh, and rejuvenate your body & mind.</p>
+        <a href="{% url 'services' %}" class="btn btn-primary btn-lg">Browse Services</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Appointment Section -->
+<div class="p-4 bg-primary text-white rounded shadow-sm text-center mb-5">
+  <h2 class="fw-bold">Ready to Book Your Appointment?</h2>
+  <p class="lead">Choose your service, select your stylist, and confirm your time slot in just a few clicks.</p>
+  <a href="{% url 'services' %}" class="btn btn-light btn-lg">Book Now</a>
+</div>
+
+<!-- About Section -->
+<div class="row align-items-center mb-5">
+  <div class="col-md-6">
+    <img src="{% static 'salon/images/salon1.jpg' %}" class="img-fluid rounded shadow-sm" alt="Salon Interior">
+  </div>
+  <div class="col-md-6">
+    <h2 class="fw-bold">Why Choose Us?</h2>
+    <p class="text-muted">
+      With experienced professionals, premium products, and a relaxing atmosphere,  
+      we provide the perfect blend of style, care, and comfort.  
+      Your satisfaction is our priority.
+    </p>
+    <ul class="list-unstyled">
+      <li>✔ Professional Stylists</li>
+      <li>✔ Affordable Pricing</li>
+      <li>✔ Online Booking</li>
+      <li>✔ Hygiene & Safety Assured</li>
+    </ul>
+  </div>
+</div>
+
+{% endblock %} {% endcomment %}
+
+
+
+<!-- Fullscreen Hero with Background Image -->
+<div class="hero-section d-flex align-items-center justify-content-center text-center"
+     style="background: url('{% static 'salon/images/background.jpg' %}') no-repeat center center/cover; 
+            height: 100vh; width: 100%; position: relative;">
+  <div class="hero-overlay position-absolute w-100 h-100" 
+       style="background-color: rgba(0,0,0,0.5); top:0; left:0;"></div>
+  <div class="hero-content text-white position-relative px-3">
+    <h1 class="display-4 fw-bold">Welcome to Our Salon</h1>
+    <p class="lead my-3">Book your appointment online with services for Men, Women & Unisex.<br>
+      Experience premium care and comfort at affordable prices.
+    </p>
+    <a href="{% url 'services' %}" class="btn btn-light btn-lg mt-3">Browse Services</a>
+  </div>
+</div>
+
+<!-- Services Highlights -->
+<div class="container my-5">
+  <h2 class="mb-4 fw-bold text-center">Our Popular Services</h2>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm border-0 text-center">
+        <img src="{% static 'salon/images/salon1.jpg' %}" class="card-img-top" alt="Haircut">
+        <div class="card-body">
+          <h5 class="card-title">Haircut & Styling</h5>
+          <p class="card-text text-muted">Trendy and classic styles for all genders.</p>
+          <a href="{% url 'services' %}" class="btn btn-primary">Browse Services</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm border-0 text-center">
+        <img src="{% static 'salon/images/download1.jpg' %}" class="card-img-top" alt="Facial">
+        <div class="card-body">
+          <h5 class="card-title">Facials & Skin Care</h5>
+          <p class="card-text text-muted">Glow with our refreshing facial treatments.</p>
+          <a href="{% url 'services' %}" class="btn btn-primary">Browse Services</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm border-0 text-center">
+        <img src="{% static 'salon/images/download2.jpg' %}" class="card-img-top" alt="Spa">
+        <div class="card-body">
+          <h5 class="card-title">Spa & Relaxation</h5>
+          <p class="card-text text-muted">Relax, refresh, and rejuvenate your body & mind.</p>
+          <a href="{% url 'services' %}" class="btn btn-primary">Browse Services</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Appointment Section -->
+<div class="py-5 bg-primary text-white text-center">
+  <div class="container">
+    <h2 class="fw-bold mb-3">Ready to Book Your Appointment?</h2>
+    <p class="lead mb-4">Choose your service, select your stylist, and confirm your time slot in just a few clicks.</p>
+    <a href="{% url 'services' %}" class="btn btn-light btn-lg">Book Now</a>
+  </div>
+</div>
+
+<!-- About Section -->
+<div class="container my-5">
+  <div class="row align-items-center g-4">
+    <div class="col-md-6">
+      <img src="{% static 'salon/images/salon1.jpg' %}" class="img-fluid rounded shadow-sm" alt="Salon Interior">
+    </div>
+    <div class="col-md-6">
+      <h2 class="fw-bold mb-3">Why Choose Us?</h2>
+      <p class="text-muted mb-3">
+        With experienced professionals, premium products, and a relaxing atmosphere,  
+        we provide the perfect blend of style, care, and comfort.  
+        Your satisfaction is our priority.
+      </p>
+      <ul class="list-unstyled">
+        <li>✔ Professional Stylists</li>
+        <li>✔ Affordable Pricing</li>
+        <li>✔ Online Booking</li>
+        <li>✔ Hygiene & Safety Assured</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+

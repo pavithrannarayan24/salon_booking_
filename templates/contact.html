@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="container my-5">
+  <div class="row g-4">
+    
+    <!-- Left Section: Contact Info -->
+    <div class="col-md-5">
+      <h2 class="fw-bold mb-3">Contact Us</h2>
+      <p class="text-muted">
+        We’d love to hear from you! Get in touch with us for appointments, queries, or feedback.
+      </p>
+
+      <ul class="list-unstyled">
+        <li class="mb-3 d-flex align-items-center">
+          <i class="bi bi-geo-alt-fill text-primary fs-5 me-2"></i> 
+          <span>Chinna kadai street Tirupattur Tamil Nadu</span>
+        </li>
+        <li class="mb-3 d-flex align-items-center">
+          <i class="bi bi-envelope-fill text-primary fs-5 me-2"></i> 
+          <a href="mailto:info@salonmanagement.com" class="text-decoration-none text-dark">
+            info@salonmanagement.com
+          </a>
+        </li>
+        <li class="mb-3 d-flex align-items-center">
+          <i class="bi bi-telephone-fill text-primary fs-5 me-2"></i> 
+          <span>+91 98765 43210</span>
+        </li>
+      </ul>
+
+      <!-- Social Media -->
+      <div class="mt-4">
+        <a href="https://www.instagram.com/salonmanagement" target="_blank" 
+           class="btn btn-outline-dark btn-sm rounded-circle me-2">
+          <i class="bi bi-instagram"></i>
+        </a>
+        <a href="https://www.facebook.com/salonmanagement" target="_blank" 
+           class="btn btn-outline-dark btn-sm rounded-circle me-2">
+          <i class="bi bi-facebook"></i>
+        </a>
+        <a href="https://www.twitter.com/salonmanagement" target="_blank" 
+           class="btn btn-outline-dark btn-sm rounded-circle">
+          <i class="bi bi-twitter"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right Section: Contact Form -->
+    <div class="col-md-7">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <h4 class="fw-bold mb-3">Send Us a Message</h4>
+          <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label for="name" class="form-label">Your Name</label>
+              <input type="text" name="name" class="form-control" id="name" required>
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Your Email</label>
+              <input type="email" name="email" class="form-control" id="email" required>
+            </div>
+            <div class="mb-3">
+              <label for="message" class="form-label">Message</label>
+              <textarea name="message" id="message" rows="4" class="form-control" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Map Section -->
+  <div class="mt-5">
+    <h4 class="fw-bold mb-3">Find Us Here</h4>
+    <div class="ratio ratio-16x9 shadow-sm rounded">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3885.688785224799!2d78.5682979!3d12.4899435!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bac540b759db6a1%3A0xd133433acdc2429a!2sChinnakadai%20St%2C%20Tirupathur%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1698765432100"
+        style="border:0;" allowfullscreen="" loading="lazy">
+      </iframe>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
