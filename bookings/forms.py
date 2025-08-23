@@ -17,10 +17,12 @@ class LoginForm(AuthenticationForm):
 class AppointmentForm(forms.ModelForm):
     class Meta:
         model = Appointment
-        fields = ["service", "date", "time"]
+        fields = ["service", "date", "time","payment_method"]
         widgets = {
             "date": forms.DateInput(attrs={"type": "date"}),
             "time": forms.TimeInput(attrs={"type": "time"}),
+            "service": forms.Select(attrs={"class": "form-control"}),
+            "payment_method": forms.Select(attrs={"class": "form-control"}),
         }
 
     # Optional: prevent duplicate booking same service/date/time by same user

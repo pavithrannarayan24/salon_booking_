@@ -19,11 +19,19 @@ class Service(models.Model):
 
 
 class Appointment(models.Model):
+    id = models.AutoField(primary_key=True)  # Explicit ID field
     client = models.ForeignKey(User, on_delete=models.CASCADE, related_name="appointments")
     service = models.ForeignKey(Service, on_delete=models.PROTECT, related_name="appointments")
     date = models.DateField()
     time = models.TimeField()
     created_at = models.DateTimeField(auto_now_add=True)
+    PAYMENT_METHODS = [
+        ("cash", "Cash"),
+        ("upi", "UPI"),
+        ("card", "Card"),
+    ]
+    payment_method = models.CharField(max_length=20, choices=PAYMENT_METHODS, default="cash")
+    payment_status = models.BooleanField(default=False)  
 
     class Meta:
         ordering = ["-date", "-time"]
